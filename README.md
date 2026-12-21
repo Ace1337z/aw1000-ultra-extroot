@@ -34,15 +34,15 @@ about 13.2 GiB) on Arcadyan AW1000 Ultra / Telstra 5G Modem 2.
 
 Run on the router as root over SSH:
 
+One-liner (configure + test, no reboot):
+
 ```sh
-wget -O /tmp/setup_extroot_p50.sh https://raw.githubusercontent.com/Ace1337z/aw1000-ultra-extroot/main/setup_extroot_p50.sh
-sha256sum /tmp/setup_extroot_p50.sh
-chmod +x /tmp/setup_extroot_p50.sh
+wget -qO /tmp/setup_extroot_p50.sh https://raw.githubusercontent.com/Ace1337z/aw1000-ultra-extroot/main/setup_extroot_p50.sh && chmod +x /tmp/setup_extroot_p50.sh && NO_REBOOT=1 /tmp/setup_extroot_p50.sh
+```
 
-# Configure and test only (no reboot yet):
-NO_REBOOT=1 /tmp/setup_extroot_p50.sh
+If it prints `block extroot test: OK`, activate with:
 
-# If it prints "block extroot test: OK", reboot to activate:
+```sh
 reboot
 ```
 
